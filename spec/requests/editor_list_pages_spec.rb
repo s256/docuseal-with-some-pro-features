@@ -11,13 +11,13 @@ describe 'List pages for editor-role users (team_id in select_for_list)' do
   let(:admin) { create(:user, account:, team:) }
   let(:editor) { create(:user, account:, team:, role: User::EDITOR_ROLE) }
   let(:folder) { create(:template_folder, account:, author: admin, team:) }
-  let(:template) { create(:template, account:, author: admin, folder:, team:) }
+  let(:template) { create(:template, account:, author: admin, folder:, team:, name: 'Editor Folder Template') }
   let!(:submission) { create(:submission, :with_submitters, template:, created_by_user: admin, team:) }
 
   before { sign_in(editor) }
 
   it 'renders the templates dashboard' do
-    dashboard_template = create(:template, account:, author: admin, team:)
+    dashboard_template = create(:template, account:, author: admin, team:, name: 'Editor Dashboard Template')
 
     get templates_path
 
