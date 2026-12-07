@@ -102,9 +102,10 @@ class Submission < ApplicationRecord
   }
   scope :expired, -> { where(expire_at: ..Time.current).where(completed_at: nil) }
 
+  # team_id is required by the editor-role abilities (lib/ability.rb)
   scope :select_for_list, lambda {
     select(:id, :name, :created_by_user_id, :account_id, :completed_at,
-           :created_at, :archived_at, :expire_at, :template_id, :template_submitters)
+           :created_at, :archived_at, :expire_at, :template_id, :template_submitters, :team_id)
   }
 
   enum :source, {
